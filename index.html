@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】實用電池：碳鋅（勒克朗舍）電池與鉛蓄（鉛酸）電池</title>
+  <meta name="description" content="高三化學選修：碳鋅電池（鋅錳／勒克朗舍電池）構造與去極化作用、鉛蓄電池（鉛酸電池）充放電反應、兩極增重計算（96g vs 64g）與浮球比重狀態判斷。">
+  <meta property="og:title" content="【展氏新解】實用電池：碳鋅（勒克朗舍）電池與鉛蓄（鉛酸）電池">
+  <meta property="og:description" content="① 碳鋅電池構造與糊狀電解質 · ② 去極化清除氣體與電子流 · ③ 鉛蓄電池兩極白色沉澱 · ④ 放電增重 96g/64g 與浮球密度">
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --chalk-purple: #c084fc;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: rgba(8, 22, 15, 0.72);
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --gold-glow: 0 0 8px rgba(253, 224, 71, 0.55);
+
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --chalk-purple: #7e22ce;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #f1f5f9;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --gold-glow: none;
+
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
+
+    body.theme-paper { background-color: #e2e8f0; }
+
+    .chem-nowrap { white-space: nowrap; }
+    .gold-val {
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      text-shadow: var(--gold-glow);
+      white-space: nowrap;
+    }
+
+    .chalk-u {
+      display: inline-block;
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 2px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .board-tag-box {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.18rem, 3.1vw, 1.58rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.76rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--chalk-yellow);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* 4 欄大黑板架構 */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1280px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.45);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      line-height: 1.58;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.58;
+      letter-spacing: -0.2px;
+    }
+
+    .eq-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cell-notation {
+      background: rgba(103, 232, 249, 0.08);
+      border: 1px solid var(--chalk-cyan);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.58;
+    }
+
+    /* 去極化雙反應大括號卡片 */
+    .depol-card {
+      background: rgba(253, 224, 71, 0.07);
+      border: 1px dashed var(--chalk-yellow);
+      border-radius: 7px;
+      padding: 7px 8px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    body.theme-paper .depol-card { background: #fffbeb; }
+
+    .depol-brace {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      color: var(--chalk-pink);
+      font-weight: 900;
+      font-size: 0.74rem;
+      letter-spacing: 1px;
+      padding-right: 6px;
+      border-right: 2px solid var(--chalk-pink);
+      line-height: 1.25;
+    }
+
+    /* 半電池垂直相加格 */
+    .half-add-grid {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: center;
+      row-gap: 3px;
+      column-gap: 4px;
+      font-size: clamp(0.69rem, 2.2vw, 0.75rem);
+      white-space: nowrap;
+    }
+    .half-add-grid .sum-line {
+      grid-column: 1 / -1;
+      border-top: 1.5px solid var(--chalk-yellow);
+      margin: 2px 0;
+    }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* 內嵌 SVG 容器 */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-slot svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-text { fill: var(--text-main); font-size: 12px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; }
+    .svg-text-sub { fill: var(--text-sub); font-size: 10px; font-weight: 600; font-family: "Noto Sans TC", sans-serif; }
+    .svg-chem { fill: var(--text-main); font-size: 12px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace; }
+
+    .diagram-caption {
+      font-size: 0.71rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格） */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 迷你表格 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      margin-top: 2px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--card-border);
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .mini-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 800;
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      text-shadow: none !important;
+      border-radius: 4px;
+      padding: 0 4px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+      text-align: center;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">實用電池：碳鋅（勒克朗舍）電池與鉛蓄（鉛酸）電池</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
+    </div>
+  </div>
+
+  <div class="board-container">
+
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>實用電池：碳鋅電池（勒克朗舍）與鉛蓄電池（鉛酸電池）</h1>
+        <span class="badge-pill">① 碳鋅電池構造與糊狀電解質 · ② 去極化清除氣體與電子流 · ③ 鉛蓄電池兩極白色沉澱 · ④ 放電增重 96g/64g 與浮球密度</span>
+      </div>
+    </div>
+
+    <!-- 四大核心欄位 -->
+    <div class="board-grid">
+
+      <!-- 欄位一：碳鋅電池（勒克朗舍電池）構造 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、碳鋅電池（勒克朗舍）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">又稱鋅錳電池 · 1.5 V</span>
+        </div>
+
+        <div class="cell-notation">
+          <div><b>別名</b>：勒克朗舍電池、又稱 <span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">鋅錳電池</span>（電壓 <b style="color:var(--chalk-yellow);">1.5 V</b>）</div>
+          <div style="margin-top:3px; border-top:1px dashed var(--card-border); padding-top:3px;">
+            <b>表示法</b>：<span style="color:var(--chalk-cyan); font-weight:900;">Zn / Zn²⁺</span> // <span style="color:var(--chalk-orange); font-weight:900;">NH₄⁺, MnO₂ / C</span>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 1：碳鋅電池剖面與內部反應流程圖（忠實還原黑板左圖） -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 210" role="img" aria-label="碳鋅電池剖面圖：外殼為負極鋅殼，中央為正極碳棒，外電路接1.5伏特伏特計，電子由鋅殼流向碳棒，內部銨離子得電子產生氫氣與氨氣，氫氣與二氧化錳反應生成水，氨氣與鋅離子和氯離子結合成錯合物">
+            <defs>
+              <marker id="arr-cz-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+              <marker id="arr-cz-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-cz-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              </marker>
+              <marker id="arr-cz-grn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+            </defs>
+
+            <!-- 外電路導線與 1.5V 伏特計 -->
+            <polyline points="62,184 30,184 30,132" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <polyline points="30,108 30,18 238,18 238,34" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-cz-yel)" />
+            <circle cx="30" cy="120" r="12" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.6" />
+            <text x="30" y="124" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:11px;">V</text>
+            <text x="15" y="102" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.5px;">1.5V</text>
+
+            <!-- 電池圓筒外殼（鋅殼） -->
+            <ellipse cx="168" cy="54" rx="108" ry="12" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.5" />
+            <path d="M 60 54 L 60 182 Q 168 196 276 182 L 276 54" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.8" />
+
+            <!-- 右側中央碳棒（剖面位置依板書置於右偏中，方便標示左側反應流） -->
+            <rect x="220" y="38" width="36" height="142" rx="3" fill="rgba(148,163,184,0.32)" stroke="var(--text-main)" stroke-width="1.6" />
+            <ellipse cx="238" cy="38" rx="18" ry="4.5" fill="rgba(148,163,184,0.55)" stroke="var(--text-main)" stroke-width="1.4" />
+            <text x="238" y="55" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">e⁻</text>
+            <text x="238" y="84" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">e⁻</text>
+            <text x="238" y="105" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">e⁻</text>
+            <text x="238" y="126" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">e⁻</text>
+
+            <!-- 碳棒與鋅殼標示 -->
+            <line x1="258" y1="42" x2="285" y2="30" stroke="var(--text-main)" stroke-width="1.1" />
+            <text x="288" y="33" class="svg-text" style="font-size:10.5px;">碳棒</text>
+            <text x="288" y="45" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.8px;">(正極)</text>
+
+            <line x1="274" y1="184" x2="288" y2="195" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <text x="289" y="198" class="svg-text" style="fill:var(--chalk-cyan); font-size:10.5px;">鋅殼</text>
+
+            <!-- 內部糊狀反應箭頭群 -->
+            <!-- e- 從碳棒給 NH4+ -->
+            <line x1="219" y1="98" x2="197" y2="98" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-cz-yel)" />
+            <text x="176" y="102" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">NH₄⁺</text>
+
+            <!-- NH4+ 分出 H2 (上) 與 NH3 (下) -->
+            <line x1="160" y1="93" x2="142" y2="83" stroke="var(--chalk-pink)" stroke-width="1.3" marker-end="url(#arr-cz-org)" />
+            <circle cx="131" cy="79" r="10.5" fill="rgba(244,114,182,0.16)" stroke="var(--chalk-pink)" stroke-width="1.2" />
+            <text x="131" y="83" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-pink); font-size:9.5px;">H₂</text>
+
+            <line x1="160" y1="104" x2="145" y2="112" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-cz-grn)" />
+            <circle cx="132" cy="116" r="11.5" fill="rgba(134,239,172,0.16)" stroke="var(--chalk-green)" stroke-width="1.2" />
+            <text x="132" y="120" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:9px;">NH₃</text>
+
+            <!-- MnO2 + H2 → H2O (＋Mn2O3) -->
+            <text x="86" y="86" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:10px;">MnO₂</text>
+            <path d="M 119 79 Q 100 84 90 105" fill="none" stroke="var(--chalk-purple)" stroke-width="1.3" marker-end="url(#arr-cz-cyn)" />
+            <text x="85" y="120" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">H₂O</text>
+            <text x="85" y="131" text-anchor="middle" class="svg-text-sub" style="font-size:8px;">(+Mn₂O₃)</text>
+
+            <!-- NH3 + Zn2+ + Cl- → Zn(NH3)2Cl2 -->
+            <text x="172" y="148" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.6px;">Zn(NH₃)₂Cl₂</text>
+            <line x1="138" y1="127" x2="152" y2="137" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-cz-grn)" />
+
+            <text x="108" y="177" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10px;">Zn²⁺</text>
+            <line x1="120" y1="168" x2="145" y2="154" stroke="var(--chalk-cyan)" stroke-width="1.3" marker-end="url(#arr-cz-cyn)" />
+
+            <text x="195" y="177" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:10px;">Cl⁻</text>
+            <line x1="188" y1="166" x2="176" y2="155" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-cz-grn)" />
+          </svg>
+          <div class="diagram-caption">圖 1：碳鋅電池剖面示意（外殼為負極鋅殼，中央為正極碳棒）</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-green);">
+          <div class="sub-head" style="color:var(--chalk-green);">為什麼俗稱「乾」電池？</div>
+          <div style="font-size:0.75rem; line-height:1.6;">
+            • 電池內部呈黏稠<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">糊狀</span>，並非完全無水！<br>
+            • 內含<span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">澱粉</span>及<b>少量水分</b>，並混合 <b style="color:var(--chalk-orange);">ZnCl₂</b>、<b style="color:var(--chalk-orange);">NH₄Cl</b> 作為電解質（呈弱酸性）。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          📌 記憶要點：鋅殼是負極（會越用越薄），碳棒是惰性正極（只負責導電）！
+        </div>
+      </div>
+
+      <!-- 欄位二：碳鋅電池反應與去極化作用 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、去極化與實際電子流向</span>
+          <span style="font-size:0.72rem; opacity:0.85;">清除氣體 × 鋅錳本質</span>
+        </div>
+
+        <!-- 負極與正極初反應 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
+          <div><b style="color:var(--chalk-cyan);">負極（鋅殼）</b>：<code>Zn → Zn²⁺ ＋ 2e⁻</code> <span style="color:var(--chalk-yellow); font-size:0.7rem;">（2e⁻ 到碳棒）</span></div>
+          <div style="margin-top:4px; padding-top:4px; border-top:1px dashed var(--card-border);">
+            <b style="color:var(--chalk-orange);">正極初反應</b>：<code>2e⁻ ＋ 2NH₄⁺ → <span class="cloze" style="color:var(--chalk-green);">2NH₃</span> ＋ <span class="cloze" style="color:var(--chalk-pink);">H₂</span></code>
+          </div>
+          <div style="font-size:0.71rem; color:var(--chalk-red); font-weight:800; margin-top:2px;">
+            ⚠️ 產生氣體包覆在碳棒表面 → 阻礙導電（極化現象）！
+          </div>
+        </div>
+
+        <!-- 去極化（清除氣體）雙反應 -->
+        <div class="depol-card">
+          <div class="depol-brace">去極化<br>清除氣體</div>
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans TC', monospace; font-size:0.73rem; line-height:1.68;">
+            <div>• <span style="color:var(--chalk-green); font-weight:800;">2NH₃</span> ＋ Zn²⁺ ＋ 2Cl⁻ → <span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">Zn(NH₃)₂Cl₂</span></div>
+            <div>• <span style="color:var(--chalk-pink); font-weight:800;">H₂</span> ＋ 2MnO₂ → <span class="cloze" style="color:var(--chalk-purple); font-weight:900;">Mn₂O₃</span> ＋ H₂O</div>
+            <div style="font-size:0.69rem; color:var(--text-sub);">（<b>MnO₂</b> 吸收 H₂，擔任關鍵<b>去極劑</b>！）</div>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 2：去極化清除氣體與電子接力鏈 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 146" role="img" aria-label="碳鋅電池去極化與電子接力示意圖：上方顯示碳棒周圍的氨氣與氫氣氣泡分別被鋅離子氯離子及二氧化錳清除；下方顯示電子轉移順序為鋅到碳棒到氫離子再到正四價錳">
+            <defs>
+              <marker id="arr-dp-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+            </defs>
+
+            <!-- 上半部：去極化清除氣泡 -->
+            <rect x="6" y="4" width="318" height="72" rx="6" fill="rgba(244,114,182,0.06)" stroke="var(--chalk-pink)" stroke-width="1.1" />
+            <text x="14" y="18" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:9.3px; font-weight:900;">氣體包覆碳棒（極化）⇒ 去極化雙管齊下</text>
+
+            <!-- 碳棒與氣泡 -->
+            <rect x="26" y="25" width="18" height="44" rx="2" fill="#64748b" stroke="var(--text-main)" stroke-width="1.2" />
+            <text x="35" y="51" text-anchor="middle" class="svg-chem" style="fill:#fff; font-size:10px;">C</text>
+            <circle cx="52" cy="36" r="6.5" fill="rgba(134,239,172,0.28)" stroke="var(--chalk-green)" stroke-width="1.1" />
+            <text x="52" y="39" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:6.8px;">NH₃</text>
+            <circle cx="52" cy="56" r="6.5" fill="rgba(244,114,182,0.28)" stroke="var(--chalk-pink)" stroke-width="1.1" />
+            <text x="52" y="59" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-pink); font-size:7.5px;">H₂</text>
+
+            <line x1="63" y1="36" x2="105" y2="36" stroke="var(--chalk-green)" stroke-width="1.4" marker-end="url(#arr-dp-yel)" />
+            <text x="111" y="39" class="svg-chem" style="fill:var(--chalk-green); font-size:9.2px;">＋Zn²⁺,Cl⁻ → Zn(NH₃)₂Cl₂</text>
+
+            <line x1="63" y1="56" x2="105" y2="56" stroke="var(--chalk-pink)" stroke-width="1.4" marker-end="url(#arr-dp-yel)" />
+            <text x="111" y="59" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.2px;">＋2MnO₂ → Mn₂O₃＋H₂O</text>
+
+            <!-- 下半部：電子接力鏈 -->
+            <rect x="6" y="82" width="318" height="60" rx="6" fill="rgba(103,232,249,0.07)" stroke="var(--chalk-cyan)" stroke-width="1.1" />
+            <text x="165" y="97" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:900;">⚡ 電子傳遞接力路線（看懂為何又稱「鋅錳電池」）</text>
+
+            <!-- 四節點 -->
+            <rect x="16" y="106" width="54" height="26" rx="5" fill="rgba(103,232,249,0.2)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <text x="43" y="123" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11px;">Zn</text>
+
+            <line x1="72" y1="119" x2="96" y2="119" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-dp-yel)" />
+
+            <rect x="100" y="106" width="50" height="26" rx="5" fill="rgba(255,255,255,0.12)" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="125" y="123" text-anchor="middle" class="svg-chem" style="font-size:11px;">C 棒</text>
+
+            <line x1="152" y1="119" x2="176" y2="119" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-dp-yel)" />
+
+            <rect x="180" y="106" width="52" height="26" rx="5" fill="rgba(253,186,116,0.2)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <text x="206" y="123" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:11px;">H⁺</text>
+
+            <line x1="234" y1="119" x2="258" y2="119" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-dp-yel)" />
+
+            <rect x="262" y="106" width="54" height="26" rx="5" fill="rgba(192,132,252,0.22)" stroke="var(--chalk-purple)" stroke-width="1.3" />
+            <text x="289" y="123" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:11px;">Mn⁴⁺</text>
+          </svg>
+          <div class="diagram-caption">圖 2：去極化除氣（上）與電子接力終點（下：Zn → Mn⁴⁺）</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-purple);">
+          <div class="sub-head" style="color:var(--chalk-purple);">實際氧化還原主角（大考必考觀念）</div>
+          <div style="font-size:0.75rem; line-height:1.58;">
+            • 電子從 <b style="color:var(--chalk-cyan);">Zn</b> → <b>C</b> → <b style="color:var(--chalk-orange);">H⁺</b>（來自 NH₄⁺）→ <b style="color:var(--chalk-purple);">Mn⁴⁺</b>（來自 MnO₂，還原成 Mn³⁺）。<br>
+            • 因此碳鋅電池實際反應的是 <span class="cloze gold-val chalk-u">Zn － Mn⁴⁺</span>！<br>
+            • <b>總反應</b>：<code>Zn＋2MnO₂＋2NH₄Cl → Mn₂O₃＋Zn(NH₃)₂Cl₂＋H₂O</code>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 展哥必背：碳棒與 H⁺ 只是中間過客，真正得失電子的是 Zn 與 MnO₂！
+        </div>
+      </div>
+
+      <!-- 欄位三：鉛蓄電池構造與兩極沉澱 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、鉛蓄電池（鉛酸電池）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">電解質 H₂SO₄ · 單槽 2V</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-orange);">
+          <div class="sub-head" style="color:var(--chalk-orange);">核心組成（最經典的二次充電電池）</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            • <b>負極(－)</b>：<span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">Pb</span>（海綿狀鉛板）｜<b>正極(＋)</b>：<span class="cloze" style="color:var(--chalk-orange); font-weight:900;">PbO₂</span>（二氧化鉛板）<br>
+            • <b>電解質</b>：<b style="color:var(--chalk-yellow);">H₂SO₄(aq)</b>（約 30%～38% 硫酸），單槽標準電壓 <b style="color:var(--chalk-yellow);">2 V</b>。
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 3：鉛蓄電池單槽與兩極白色 PbSO4 沉澱示意圖（忠實還原黑板中右圖） -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 202" role="img" aria-label="鉛蓄電池放電示意圖：單槽內裝硫酸水溶液並以隔板分隔，左側負極為鉛板，右側正極為二氧化鉛板，電子經上方2伏特伏特計由左向右流，放電時兩極皆與硫酸根結合生成白色硫酸鉛沉澱附著在極板表面">
+            <defs>
+              <marker id="arr-pb-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+              <marker id="arr-pb-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-pb-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              </marker>
+              <pattern id="pbso4-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#f8fafc" stroke-width="1.6" opacity="0.85" />
+              </pattern>
+            </defs>
+
+            <!-- 頂部外電路與 2V 伏特計 -->
+            <polyline points="82,70 82,28 152,28" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <polyline points="178,28 248,28 248,70" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <circle cx="165" cy="28" r="13" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.6" />
+            <text x="165" y="32" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:12px;">V</text>
+            <text x="165" y="12" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">2V（單槽）</text>
+
+            <!-- 2e- 電子流向 -->
+            <line x1="184" y1="19" x2="232" y2="19" stroke="var(--chalk-yellow)" stroke-width="1.6" marker-end="url(#arr-pb-yel)" />
+            <text x="208" y="15" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.5px;">2e⁻</text>
+
+            <text x="58" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:11px;">(－)</text>
+            <text x="272" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:11px;">(＋)</text>
+
+            <!-- 單槽電解槽＋H2SO4 水溶液 -->
+            <path d="M 46 62 L 46 168 Q 46 174 52 174 L 278 174 Q 284 174 284 168 L 284 62" fill="none" stroke="var(--text-sub)" stroke-width="1.8" />
+            <rect x="48" y="84" width="234" height="88" rx="2" fill="rgba(253,224,71,0.08)" />
+            <!-- 中央多孔隔板（虛線） -->
+            <line x1="165" y1="68" x2="165" y2="170" stroke="var(--text-sub)" stroke-width="1.4" stroke-dasharray="5,4" />
+            <text x="165" y="189" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.6px;">H₂SO₄(aq) 電解液（隔板防兩極短路）</text>
+
+            <!-- 左極板：Pb 與底部網格白色 PbSO4 沉澱 -->
+            <rect x="74" y="70" width="16" height="86" fill="rgba(148,163,184,0.75)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <rect x="71" y="116" width="22" height="42" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
+            <text x="64" y="81" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11px;">Pb</text>
+
+            <!-- 左側 Pb2+ 與 SO4 2- 箭頭 -->
+            <path d="M 91 102 Q 108 104 114 114" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.4" marker-end="url(#arr-pb-cyn)" />
+            <text x="122" y="114" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Pb²⁺</text>
+            <path d="M 122 146 Q 106 144 96 138" fill="none" stroke="var(--chalk-green)" stroke-width="1.4" marker-end="url(#arr-pb-cyn)" />
+            <text x="125" y="151" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
+
+            <!-- 右極板：PbO2 與底部網格白色 PbSO4 沉澱 -->
+            <rect x="240" y="70" width="16" height="86" fill="rgba(194,65,12,0.75)" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <rect x="237" y="116" width="22" height="42" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
+            <text x="263" y="81" class="svg-chem" style="fill:var(--chalk-orange); font-size:11px;">PbO₂</text>
+
+            <!-- 右側 H2O、Pb2+ 與 SO4 2- 箭頭 -->
+            <path d="M 239 98 Q 222 100 212 108" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.3" marker-end="url(#arr-pb-cyn)" />
+            <text x="184" y="111" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.2px;">H₂O</text>
+
+            <path d="M 208 146 Q 224 144 234 138" fill="none" stroke="var(--chalk-green)" stroke-width="1.4" marker-end="url(#arr-pb-org)" />
+            <text x="174" y="151" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
+            <text x="218" y="128" class="svg-chem" style="fill:var(--chalk-orange); font-size:9.2px;">Pb²⁺</text>
+
+            <!-- 白色沉澱標籤 -->
+            <text x="82" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
+            <text x="248" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
+          </svg>
+          <div class="diagram-caption">圖 3：鉛蓄電池單槽放電，兩極均裹上白色 PbSO₄(s) 沉澱</div>
+        </div>
+
+        <!-- 兩極分步拆解（對應黑板中下） -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.71rem;">
+            <div style="border-right:1px dashed var(--card-border); padding-right:5px;">
+              <div style="color:var(--chalk-cyan); font-weight:900;">負極（氧化）</div>
+              <div><code>Pb → Pb²⁺＋2e⁻</code></div>
+              <div><code>Pb²⁺＋SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
+            </div>
+            <div>
+              <div style="color:var(--chalk-orange); font-weight:900;">正極（還原）</div>
+              <div><code>Pb⁴⁺(來自PbO₂)＋2e⁻ → Pb²⁺</code></div>
+              <div><code>Pb²⁺＋SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
+            </div>
+          </div>
+          <div style="text-align:center; font-size:0.7rem; color:var(--chalk-pink); font-weight:800; margin-top:4px; border-top:1px dotted var(--card-border); padding-top:3px;">
+            兩極皆產生「白色沉澱 PbSO₄(s)」附著於極板表面！
+          </div>
+        </div>
+
+        <div class="note-pill">
+          ⚠️ 展哥重點：鉛蓄電池兩極「都會產生 PbSO₄(s)」，所以放電時兩極同時增重！
+        </div>
+      </div>
+
+      <!-- 欄位四：鉛蓄電池放電總反應、增重與浮球 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、放電總式、增重與浮球</span>
+          <span style="font-size:0.72rem; opacity:0.85;">+96g vs +64g × 密度↓</span>
+        </div>
+
+        <!-- 半反應垂直相加（還原黑板最右欄） -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
+          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:3px;">放電時半反應相加（為何選用 H₂SO₄？）</div>
+          <div class="eq-scroll">
+            <div class="half-add-grid">
+              <div></div>
+              <div><b style="color:var(--chalk-cyan);">負極</b>：Pb → Pb²⁺ ＋ 2e⁻</div>
+              <div style="color:var(--chalk-yellow); font-weight:900;">＋)</div>
+              <div><b style="color:var(--chalk-orange);">正極</b>：PbO₂ ＋ 2e⁻ ＋ <span class="chalk-u" style="color:var(--chalk-pink);">4H⁺</span><sup style="font-size:0.65rem;">(脫氧用)</sup> → Pb²⁺ ＋ 2H₂O</div>
+              <div class="sum-line"></div>
+              <div></div>
+              <div style="font-weight:900;">Pb ＋ PbO₂ ＋ 4H⁺ → 2Pb²⁺ ＋ 2H₂O</div>
+            </div>
+          </div>
+          <div style="font-size:0.71rem; color:var(--text-sub); margin-top:4px; line-height:1.5;">
+            為防止 <b>Pb²⁺ 溶出</b>導致無法充電復原，故選用 <b>H₂SO₄</b> 提供 <b>SO₄²⁻</b>，使 <code>Pb²⁺＋SO₄²⁻ → PbSO₄(s)↓</code> 沉澱於兩極！
+          </div>
+        </div>
+
+        <!-- 總反應與增重對照＋浮球 SVG -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 172" role="img" aria-label="鉛蓄電池總反應增重與浮球狀態示意圖：放電每轉移兩莫耳電子，負極鉛變硫酸鉛增重96克，正極二氧化鉛變硫酸鉛增重64克；下方顯示滿電時硫酸密度高浮球上浮，沒電時產水稀釋密度降低浮球下沉">
+            <!-- 上半部：總反應與 96g / 64g 增重箭頭 -->
+            <rect x="6" y="4" width="318" height="84" rx="6" fill="rgba(253,224,71,0.06)" stroke="var(--chalk-yellow)" stroke-width="1.1" />
+            <text x="165" y="23" text-anchor="middle" class="svg-chem" style="font-size:10.3px;">
+              <tspan fill="var(--chalk-cyan)">Pb</tspan> ＋ <tspan fill="var(--chalk-orange)">PbO₂</tspan> ＋ <tspan fill="var(--chalk-yellow)">2H₂SO₄</tspan> ⇌ <tspan fill="var(--chalk-cyan)">PbSO₄</tspan> ＋ <tspan fill="var(--chalk-orange)">PbSO₄</tspan> ＋ <tspan fill="var(--chalk-green)">2H₂O</tspan>
+            </text>
+            <text x="165" y="13" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:7.6px;">放電 → ／ ← 充電</text>
+
+            <!-- 負極增重括號：Pb → 第一個 PbSO4 (+96g) -->
+            <polyline points="26,28 26,56 200,56 200,28" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <rect x="68" y="47" width="90" height="16" rx="3" fill="var(--diagram-bg)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="113" y="58" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:8.6px;">增 SO₄ ＝ +96g</text>
+
+            <!-- 正極增重括號：PbO2 → 第二個 PbSO4 (+64g) -->
+            <polyline points="68,28 68,78 250,78 250,28" fill="none" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <rect x="130" y="69" width="90" height="16" rx="3" fill="var(--diagram-bg)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="175" y="80" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:8.6px;">增 SO₂ ＝ +64g</text>
+
+            <!-- 產水稀釋標註 -->
+            <text x="292" y="45" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.2px; font-weight:800;">耗酸生水</text>
+            <text x="292" y="57" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:8.2px; font-weight:900;">密度 ↓</text>
+
+            <!-- 下半部：浮球（電量狀態檢視窗） -->
+            <rect x="6" y="94" width="154" height="72" rx="6" fill="rgba(134,239,172,0.08)" stroke="var(--chalk-green)" stroke-width="1.1" />
+            <text x="83" y="109" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9.3px; font-weight:900;">🔋 滿電狀態（高密度）</text>
+            <!-- 浮球管（上浮） -->
+            <rect x="24" y="116" width="24" height="44" rx="4" fill="rgba(253,224,71,0.22)" stroke="var(--text-sub)" stroke-width="1.1" />
+            <circle cx="36" cy="126" r="6.5" fill="var(--chalk-green)" stroke="#fff" stroke-width="1" />
+            <text x="104" y="132" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">[H₂SO₄] 高、密度大</text>
+            <text x="104" y="149" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:9.6px;">⇒ 浮球「浮起」</text>
+
+            <rect x="170" y="94" width="154" height="72" rx="6" fill="rgba(248,113,113,0.08)" stroke="var(--chalk-red)" stroke-width="1.1" />
+            <text x="247" y="109" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:9.3px; font-weight:900;">🪫 沒電狀態（低密度）</text>
+            <!-- 浮球管（下沉） -->
+            <rect x="188" y="116" width="24" height="44" rx="4" fill="rgba(103,232,249,0.16)" stroke="var(--text-sub)" stroke-width="1.1" />
+            <circle cx="200" cy="150" r="6.5" fill="var(--chalk-red)" stroke="#fff" stroke-width="1" />
+            <text x="268" y="132" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">生水稀釋、密度降</text>
+            <text x="268" y="149" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-red); font-size:9.6px;">⇒ 浮球「沉下去」</text>
+          </svg>
+          <div class="diagram-caption">圖 4：放電每轉移 2 mol e⁻ 之兩極增重（上）與浮球電量指示（下）</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-pink);">
+          <div class="sub-head" style="color:var(--chalk-pink);">放電必背四連變（每轉移 2 mol e⁻）</div>
+          <div style="font-size:0.74rem; line-height:1.58;">
+            • <b>負極 Pb</b> → PbSO₄：增重 <span class="cloze gold-val">96</span> g（多 1 個 SO₄）<br>
+            • <b>正極 PbO₂</b> → PbSO₄：增重 <span class="cloze gold-val">64</span> g（多 1 個 SO₂）<br>
+            • <b>硫酸溶液</b>：耗 2 mol H₂SO₄、生 2 mol H₂O ⇒ 密度 <span class="cloze" style="color:var(--chalk-red); font-weight:900;">↓</span>、pH 值 <span class="cloze" style="color:var(--chalk-green); font-weight:900;">↑</span>、<b>浮球下沉</b>！
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🔥 展哥秒殺：蓄電池看「浮球」就知道剩多少電——沒電密度低，浮球就沉下去！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：三大實用電池總對照、鉛蓄充電接法、計量秒殺公式與乾電池漏液真相</span>
+        </div>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">碳鋅 vs 鹼性 vs 鉛酸 · 充電接法 · 計量速算 · 漏液原因</span>
+      </div>
+
+      <div class="ext-grid">
+
+        <!-- 區塊 A -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+            📌 A. 三大常見實用電池比較（大考最愛對比題）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            碳鋅電池與「鹼性乾電池」都是 <b>Zn － MnO₂</b> 系統、電壓皆 <b>1.5 V</b>，差別只在電解質酸鹼性！
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>電池名稱</th>
+                <th>類型 / 電壓</th>
+                <th>負極 / 正極</th>
+                <th>電解質與特色</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>碳鋅電池</b></td>
+                <td>一次 / <b>1.5 V</b></td>
+                <td>Zn / C(MnO₂)</td>
+                <td><b>NH₄Cl、ZnCl₂</b>（弱酸糊狀、便宜）</td>
+              </tr>
+              <tr>
+                <td><b>鹼性電池</b></td>
+                <td>一次 / <b>1.5 V</b></td>
+                <td>Zn 粉 / MnO₂</td>
+                <td><b>KOH</b>（不產氣、壽命長、大電流佳）</td>
+              </tr>
+              <tr>
+                <td><b>鉛蓄電池</b></td>
+                <td>二次 / <b>2.0 V</b>/槽</td>
+                <td>Pb / PbO₂</td>
+                <td><b>H₂SO₄(aq)</b>（可充放電、汽機車電瓶）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem;">
+            📌 B. 鉛蓄電池「充電」怎麼接？（電解池觀念銜接）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            充電時是把外接直流電源當「抽水機」，把反應強迫往回推，牢記口訣：<b style="color:var(--chalk-yellow);">「正接正、負接負」</b>！
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>外電正極 接 鉛蓄正極(PbO₂端)</b>：此端變<b>陽極（氧化）</b>，<code>PbSO₄ ＋ 2H₂O → PbO₂ ＋ 4H⁺ ＋ SO₄²⁻ ＋ 2e⁻</code>（極板減重 64g）。<br>
+            • <b>外電負極 接 鉛蓄負極(Pb端)</b>：此端變<b>陰極（還原）</b>，<code>PbSO₄ ＋ 2e⁻ → Pb ＋ SO₄²⁻</code>（極板減重 96g）。<br>
+            • <b>電解液變化</b>：消耗水、再生 H₂SO₄ ⇒ <b>密度上升、pH 下降、浮球重新浮起</b>！
+          </div>
+        </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+            📌 C. 鉛蓄電池計量秒殺公式（每轉移 n mol e⁻）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            遇到計算題別再重配係數！記住放電時「每轉移 <b>n mol e⁻</b>」的變化量，直接一秒套出答案：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>對象（放電轉移 n mol e⁻）</th>
+                <th>變化量（充電則完全反號）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>負極板 (Pb → PbSO₄)</b></td>
+                <td style="color:var(--chalk-cyan); font-weight:800;">增重 ＋48n 克（2 mol e⁻ → +96g）</td>
+              </tr>
+              <tr>
+                <td><b>正極板 (PbO₂ → PbSO₄)</b></td>
+                <td style="color:var(--chalk-orange); font-weight:800;">增重 ＋32n 克（2 mol e⁻ → +64g）</td>
+              </tr>
+              <tr>
+                <td><b>兩極板總質量變化</b></td>
+                <td style="color:var(--chalk-yellow); font-weight:800;">共增重 ＋80n 克（負極 : 正極 ＝ 3 : 2）</td>
+              </tr>
+              <tr>
+                <td><b>溶液（耗 H₂SO₄ / 生 H₂O）</b></td>
+                <td style="color:var(--chalk-green); font-weight:800;">耗 n mol H₂SO₄、生 n mol H₂O（溶液減重 80n 克）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-red); font-size:0.88rem;">
+            📌 D. 碳鋅電池為何「放久會漏液」且「不可充電」？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            家裡遙控器放太久的碳鋅電池常流出白色黏液，這其實就藏在今天的板書化學式裡：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>① 緩慢自腐蝕漏液</b>：電解質 <b>NH₄Cl</b> 水解呈酸性（<code>NH₄⁺ ⇌ NH₃＋H⁺</code>），即使不使用也會慢慢腐蝕外層<b>鋅殼</b>，加上放電時鋅殼本就會溶解變薄，破洞後內部糊液即流出！<br>
+            • <b>② 不可充電（一次電池）</b>：去極化生成的 <b>Mn₂O₃</b> 與 <b>Zn(NH₃)₂Cl₂</b> 無法可逆還原回原本的極板結構；若強行通電會把內部水分電解成 H₂／O₂ 導致<b>膨脹爆裂</b>！
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 展哥講解：實用電池解題終極 SOP -->
+      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
+          💡 展哥講解：碳鋅 × 鉛蓄電池考題「三步不掉坑 SOP」
+        </div>
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
+          <b>1. 碳鋅電池盯「去極化」</b>：碳棒不反應、Zn 是負極、<b>MnO₂</b> 是真正氧化劑兼去極劑（把 H₂ 變成 H₂O），電池是糊狀含水（非全乾），電壓 <b>1.5 V</b>。<br>
+          <b>2. 鉛蓄電池盯「PbSO₄ 沉澱與硫酸密度」</b>：放電時<b>兩極都生白色 PbSO₄ 沉澱而增重</b>，負極增 <b>48n g</b>、正極增 <b>32n g</b>（比例必為 <b>3：2</b>）；同時消耗 H₂SO₄、生成 H₂O，故 <b>[H₂SO₄]↓、密度↓、pH↑、浮球下沉</b>。<br>
+          <b>3. 問到充電立刻翻轉</b>：外電<b>正接正、負接負</b>；放電所有變化全反過來——兩極減重、硫酸回濃、密度↑、pH↓、浮球重新浮起！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 實用電池：碳鋅電池（勒克朗舍）與鉛蓄電池（鉛酸電池）</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">碳鋅電池與鉛蓄電池即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_dry_lead_battery_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "基礎觀念：碳鋅電池構造與「乾」電池定義",
+        question: "關於碳鋅電池（又稱勒克朗舍電池或鋅錳電池）的敘述，下列何者「錯誤」？",
+        options: [
+          "A. 外層鋅殼為負極（陽極），放電時發生氧化反應而逐漸變薄",
+          "B. 中央石墨碳棒為正極（陰極），主要負責導電而不直接參與氧化還原反應",
+          "C. 因為電池內部完全不含任何水分，所以才被俗稱為「乾電池」",
+          "D. 電池內部充填含有澱粉、ZnCl₂ 與 NH₄Cl 的黏稠糊狀電解質",
+          "E. 單顆碳鋅電池的標準電動勢約為 1.5 V，屬於不可充電的一次電池"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• 碳鋅電池之所以俗稱「乾」電池，是因為其電解質加入了<b>澱粉與少量水分</b>調成<b>黏稠糊狀</b>、不易傾倒流出，但<b>絕對含有水分</b>才能讓電解質（ZnCl₂、NH₄Cl）解離導電！<br>• 故錯誤敘述為 C。"
+      },
+      {
+        id: 2,
+        level: "高頻考點：碳鋅電池去極化與實際電子流",
+        question: "在碳鋅電池放電過程中，正極先產生 2NH₄⁺ ＋ 2e⁻ → 2NH₃ ＋ H₂，隨後進行「去極化作用」清除包覆在碳棒上的氣體。下列關於去極化與電子轉移的敘述何者「正確」？",
+        options: [
+          "A. 二氧化錳（MnO₂）負責吸收 NH₃ 氣體，產生 Mn₂O₃ 與水",
+          "B. 電池實際的電子傳遞順序為 Zn → C 棒 → H⁺ → Mn⁴⁺，故又稱鋅錳電池",
+          "C. 放電時碳棒本身會被氧化成二氧化碳氣體逸散",
+          "D. Zn²⁺ 與 Cl⁻ 會與 H₂ 氣體反應生成錯合物沉澱 Zn(NH₃)₂Cl₂",
+          "E. 去極化完成後，Mn 的氧化數會由 ＋4 升高為 ＋7"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>去極化雙反應</b>：<code>2NH₃ ＋ Zn²⁺ ＋ 2Cl⁻ → Zn(NH₃)₂Cl₂</code>（清除氨氣）與 <code>H₂ ＋ 2MnO₂ → Mn₂O₃ ＋ H₂O</code>（MnO₂ 清除氫氣，Mn 氧化數由 ＋4 降為 ＋3）。<br>• 追蹤整個電子接力路線：<b>Zn → C → H⁺ → Mn⁴⁺</b>，因此實際氧化還原主角是 Zn 與 Mn⁴⁺。故正確選 B。"
+      },
+      {
+        id: 3,
+        level: "鉛蓄電池放電現象：極板沉澱與浮球比重",
+        question: "關於鉛蓄電池（鉛酸電池）正在「放電」時的各種現象變化，下列敘述何者「錯誤」？",
+        options: [
+          "A. 負極（Pb）與正極（PbO₂）表面皆會生成白色沉澱 PbSO₄(s) 附著，故兩極質量皆增加",
+          "B. 為了防止 Pb²⁺ 溶出於溶液中，選用 H₂SO₄ 提供 SO₄²⁻ 與其沉澱在極板上",
+          "C. 放電時消耗硫酸並產生水，導致電解液的密度逐漸下降",
+          "D. 電池內部的電量指示「浮球」會因為沒電時電解液密度降低而沉下去",
+          "E. 放電過程中硫酸濃度降低，因此電解液的 pH 值會隨之下降"
+        ],
+        answer: 4,
+        explanation: "【展氏新解解析】：<br>• 鉛蓄電池總反應為 <code>Pb ＋ PbO₂ ＋ 2H₂SO₄ ⇌ 2PbSO₄ ＋ 2H₂O</code>。<br>• 放電時消耗 H₂SO₄（[H⁺] 變小）且生成 H₂O 稀釋溶液，因此<b>酸性變弱，pH 值應該「上升」</b>而非下降！<br>• 同時兩極皆附著白色 PbSO₄ 而增重、溶液密度下降使浮球下沉。故錯誤選 E。"
+      },
+      {
+        id: 4,
+        level: "經典計量題：鉛蓄電池放電兩極增重計算",
+        question: "已知原子量：S＝32、O＝16、H＝1。某鉛蓄電池在放電一段時間後，測得「負極（Pb 板）」共增重 48 克，則此期間「正極（PbO₂ 板）」的質量變化與消耗 H₂SO₄ 的莫耳數各為何？",
+        options: [
+          "A. 正極增重 32 克，消耗 H₂SO₄ 1.0 莫耳",
+          "B. 正極減重 32 克，消耗 H₂SO₄ 1.0 莫耳",
+          "C. 正極增重 64 克，消耗 H₂SO₄ 2.0 莫耳",
+          "D. 正極增重 48 克，消耗 H₂SO₄ 1.0 莫耳",
+          "E. 正極增重 32 克，消耗 H₂SO₄ 2.0 莫耳"
+        ],
+        answer: 0,
+        explanation: "【展氏新解解析】：<br>• 套用展哥秒殺公式（每轉移 <b>2 mol e⁻</b>）：負極 Pb→PbSO₄ 增重 <b>SO₄ ＝ 96 g</b>、正極 PbO₂→PbSO₄ 增重 <b>SO₂ ＝ 64 g</b>、消耗 <b>2 mol H₂SO₄</b>。<br>• 題目負極增重 48 g ＝ 96 g 的一半 ⇒ 剛好轉移 <b>1.0 mol e⁻</b>！<br>• 因此正極增重 <code>64 ÷ 2 ＝ 32 克</code>，並消耗 <code>1.0 mol H₂SO₄</code>。故選 A。"
+      },
+      {
+        id: 5,
+        level: "進階應用：鉛蓄電池充電接法與極性辨析",
+        question: "當汽車鉛蓄電池電力耗盡（浮球下沉）需要進行「充電」時，下列操作與反應敘述何者「正確」？",
+        options: [
+          "A. 應將外接直流電源的正極連接至鉛蓄電池的負極（Pb 端），以產生逆電流",
+          "B. 充電時，原本的負極（Pb 端）連接外電負極，發生還原反應使 PbSO₄ 還原回 Pb",
+          "C. 充電過程中，鉛蓄電池的兩個極板質量都會持續增加",
+          "D. 充電完成後，因為持續生成水，電解液密度會比充電前更低",
+          "E. 單槽鉛蓄電池充電時只需外加 1.5 V 的乾電池即可完成充電"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>A 錯</b>：充電必採「<b>正接正、負接負</b>」。<br>• <b>B 正確</b>：原本負極（Pb 端）接外電負極成為陰極，發生還原 <code>PbSO₄ ＋ 2e⁻ → Pb ＋ SO₄²⁻</code>。<br>• <b>C 錯</b>：充電時兩極的 PbSO₄ 還原成 Pb 與 PbO₂，兩極質量均<b>減少</b>。<br>• <b>D 錯</b>：充電消耗水並再生 H₂SO₄，密度<b>上升</b>、浮球重新上浮。<br>• <b>E 錯</b>：單槽電壓為 2 V，外加電源電壓必須<b>大於 2 V</b> 才能驅動逆反應充電。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
