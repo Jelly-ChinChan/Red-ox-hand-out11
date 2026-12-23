@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【展氏新解】實用電池：碳鋅（勒克朗舍）電池與鉛蓄（鉛酸）電池</title>
-  <meta name="description" content="高三化學選修：碳鋅電池（鋅錳／勒克朗舍電池）構造與去極化作用、鉛蓄電池（鉛酸電池）充放電反應、兩極增重計算（96g vs 64g）與浮球比重狀態判斷。">
+  <meta name="description" content="高三化學選修：碳鋅電池（鋅錳／勒克朗舍電池）構造與去極化作用、鉛蓄電池（鉛酸電池）充放電反應、兩極增重計算（96g vs 64g）、浮球比重狀態判斷與充電電解水副反應。">
   <meta property="og:title" content="【展氏新解】實用電池：碳鋅（勒克朗舍）電池與鉛蓄（鉛酸）電池">
   <meta property="og:description" content="① 碳鋅電池構造與糊狀電解質 · ② 去極化清除氣體與電子流 · ③ 鉛蓄電池兩極白色沉澱 · ④ 放電增重 96g/64g 與浮球密度">
   <style>
@@ -449,11 +449,15 @@
       font-weight: 600;
     }
 
-    /* 延伸思維專區響應式排版（2x2 格） */
+    /* 延伸思維專區響應式排版（2x2 格＋全寬 E 區） */
     .ext-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+    }
+
+    .ext-span-full {
+      grid-column: 1 / -1;
     }
 
     @media (max-width: 900px) {
@@ -1005,9 +1009,9 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：三大實用電池總對照、鉛蓄充電接法、計量秒殺公式與乾電池漏液真相</span>
+          <span>🧠 【展氏新解】延伸思維：三大實用電池總對照、鉛蓄充電接法、計量秒殺、漏液原因與充電電解水真相</span>
         </div>
-        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">碳鋅 vs 鹼性 vs 鉛酸 · 充電接法 · 計量速算 · 漏液原因</span>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">三大電池 · 充電接法 · 計量速算 · 漏液 · 充電電解水</span>
       </div>
 
       <div class="ext-grid">
@@ -1050,6 +1054,9 @@
               </tr>
             </tbody>
           </table>
+          <div style="font-size:0.74rem; color:var(--chalk-yellow); background:var(--highlight-bg); border-left:3px solid var(--chalk-yellow); border-radius:4px; padding:5px 7px; line-height:1.5; font-weight:700;">
+            💡 備註：汽車的鉛蓄電池共六槽串聯為 12 V，而機車的鉛蓄電池共三槽串聯為 6 V。
+          </div>
         </div>
 
         <!-- 區塊 B -->
@@ -1114,6 +1121,23 @@
           <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
             • <b>① 緩慢自腐蝕漏液</b>：電解質 <b>NH₄Cl</b> 水解呈酸性（<code>NH₄⁺ ⇌ NH₃＋H⁺</code>），即使不使用也會慢慢腐蝕外層<b>鋅殼</b>，加上放電時鋅殼本就會溶解變薄，破洞後內部糊液即流出！<br>
             • <b>② 不可充電（一次電池）</b>：去極化生成的 <b>Mn₂O₃</b> 與 <b>Zn(NH₃)₂Cl₂</b> 無法可逆還原回原本的極板結構；若強行通電會把內部水分電解成 H₂／O₂ 導致<b>膨脹爆裂</b>！
+          </div>
+        </div>
+
+        <!-- 區塊 E -->
+        <div class="ext-span-full" style="background: var(--ext-inner-box); border: 1px solid var(--chalk-green); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-green); font-size:0.88rem;">
+            📌 E. 鉛蓄電池充電至少需 2 V，會「電解水」嗎？（過充與補水真相）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            鉛蓄電池單槽電壓達 <b>2.0 V</b>，充電時外加直流電壓必須<b>至少大於 2 V</b>（實務約 2.3～2.4 V／槽，汽車六槽約 13.8～14.4 V）；然而水的標準分解電壓僅約 <span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">1.23 V</span>，因此充電過程確實會面臨「電解水」的副反應！
+          </p>
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.65;">
+            • <b>① 為何一開始不會狂冒泡？（超電位保護）</b>：雖然外加電壓超過 1.23 V，但 H₂ 在 Pb 極板與 O₂ 在 PbO₂ 極板上的<b style="color:var(--chalk-cyan);">超電位（過電位）很高</b>，動力學上不易立刻產氣；故充電初期會優先進行正常的 <code>PbSO₄</code> 還原與氧化，直到<b>快充飽（PbSO₄ 耗盡）或過度充電</b>時，才會劇烈電解水冒出大量氣泡！<br>
+            • <b>② 電解水副反應</b>：陰極（Pb 端）<code>2H⁺ ＋ 2e⁻ → <b style="color:var(--chalk-pink);">H₂(g)↑</b></code>；陽極（PbO₂ 端）<code>2H₂O → <b style="color:var(--chalk-orange);">O₂(g)↑</b> ＋ 4H⁺ ＋ 4e⁻</code>（總效應：<code>2H₂O → 2H₂↑ ＋ O₂↑</code>）。<br>
+            • <b>③ 充電安全與保養兩大鐵則</b>：<br>
+            　(1) <b>保持通風、嚴禁煙火</b>：電解水產生的 H₂ 與 O₂ 混合為易燃「爆鳴氣」，過充積聚遇火花易引發爆炸！<br>
+            　(2) <b>液面降低只能補加「<span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">蒸餾水</span>」（不可補硫酸！）</b>：因為逸散消耗掉的只有水，原本的 H₂SO₄ 仍留在槽中；若誤補硫酸會導致酸度過高、加速極板腐蝕！
           </div>
         </div>
 
