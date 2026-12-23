@@ -301,6 +301,17 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    .eq-single-line {
+      display: block;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: clamp(0.62rem, 2.6vw, 0.69rem);
+      letter-spacing: -0.35px;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      margin-top: 2px;
+    }
+
     .cell-notation {
       background: rgba(103, 232, 249, 0.08);
       border: 1px solid var(--chalk-cyan);
@@ -363,6 +374,14 @@
       line-height: 1.48;
       font-weight: 700;
       margin-top: auto;
+    }
+
+    .note-pill-list {
+      text-align: left;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     /* 內嵌 SVG 容器 */
@@ -560,7 +579,7 @@
           </div>
         </div>
 
-        <!-- 內嵌 SVG 1：碳鋅電池剖面與內部反應流程圖（忠實還原黑板左圖） -->
+        <!-- 內嵌 SVG 1：碳鋅電池剖面與內部反應流程圖 -->
         <div class="diagram-slot">
           <svg viewBox="0 0 330 210" role="img" aria-label="碳鋅電池剖面圖：外殼為負極鋅殼，中央為正極碳棒，外電路接1.5伏特伏特計，電子由鋅殼流向碳棒，內部銨離子得電子產生氫氣與氨氣，氫氣與二氧化錳反應生成水，氨氣與鋅離子和氯離子結合成錯合物">
             <defs>
@@ -589,7 +608,7 @@
             <ellipse cx="168" cy="54" rx="108" ry="12" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.5" />
             <path d="M 60 54 L 60 182 Q 168 196 276 182 L 276 54" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.8" />
 
-            <!-- 右側中央碳棒（剖面位置依板書置於右偏中，方便標示左側反應流） -->
+            <!-- 右側中央碳棒 -->
             <rect x="220" y="38" width="36" height="142" rx="3" fill="rgba(148,163,184,0.32)" stroke="var(--text-main)" stroke-width="1.6" />
             <ellipse cx="238" cy="38" rx="18" ry="4.5" fill="rgba(148,163,184,0.55)" stroke="var(--text-main)" stroke-width="1.4" />
             <text x="238" y="55" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">e⁻</text>
@@ -606,11 +625,9 @@
             <text x="289" y="198" class="svg-text" style="fill:var(--chalk-cyan); font-size:10.5px;">鋅殼</text>
 
             <!-- 內部糊狀反應箭頭群 -->
-            <!-- e- 從碳棒給 NH4+ -->
             <line x1="219" y1="98" x2="197" y2="98" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-cz-yel)" />
             <text x="176" y="102" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">NH₄⁺</text>
 
-            <!-- NH4+ 分出 H2 (上) 與 NH3 (下) -->
             <line x1="160" y1="93" x2="142" y2="83" stroke="var(--chalk-pink)" stroke-width="1.3" marker-end="url(#arr-cz-org)" />
             <circle cx="131" cy="79" r="10.5" fill="rgba(244,114,182,0.16)" stroke="var(--chalk-pink)" stroke-width="1.2" />
             <text x="131" y="83" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-pink); font-size:9.5px;">H₂</text>
@@ -619,13 +636,11 @@
             <circle cx="132" cy="116" r="11.5" fill="rgba(134,239,172,0.16)" stroke="var(--chalk-green)" stroke-width="1.2" />
             <text x="132" y="120" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:9px;">NH₃</text>
 
-            <!-- MnO2 + H2 → H2O (＋Mn2O3) -->
             <text x="86" y="86" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:10px;">MnO₂</text>
             <path d="M 119 79 Q 100 84 90 105" fill="none" stroke="var(--chalk-purple)" stroke-width="1.3" marker-end="url(#arr-cz-cyn)" />
             <text x="85" y="120" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">H₂O</text>
             <text x="85" y="131" text-anchor="middle" class="svg-text-sub" style="font-size:8px;">(+Mn₂O₃)</text>
 
-            <!-- NH3 + Zn2+ + Cl- → Zn(NH3)2Cl2 -->
             <text x="172" y="148" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.6px;">Zn(NH₃)₂Cl₂</text>
             <line x1="138" y1="127" x2="152" y2="137" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-cz-grn)" />
 
@@ -737,7 +752,10 @@
           <div style="font-size:0.75rem; line-height:1.58;">
             • 電子從 <b style="color:var(--chalk-cyan);">Zn</b> → <b>C</b> → <b style="color:var(--chalk-orange);">H⁺</b>（來自 NH₄⁺）→ <b style="color:var(--chalk-purple);">Mn⁴⁺</b>（來自 MnO₂，還原成 Mn³⁺）。<br>
             • 因此碳鋅電池實際反應的是 <span class="cloze gold-val chalk-u">Zn － Mn⁴⁺</span>！<br>
-            • <b>總反應</b>：<code>Zn＋2MnO₂＋2NH₄Cl → Mn₂O₃＋Zn(NH₃)₂Cl₂＋H₂O</code>
+            • <b>總反應</b>
+            <div class="eq-scroll">
+              <span class="eq-single-line">Zn+2MnO₂+2NH₄Cl → Mn₂O₃+Zn(NH₃)₂Cl₂+H₂O</span>
+            </div>
           </div>
         </div>
 
@@ -761,9 +779,9 @@
           </div>
         </div>
 
-        <!-- 內嵌 SVG 3：鉛蓄電池單槽與兩極白色 PbSO4 沉澱示意圖（忠實還原黑板中右圖） -->
+        <!-- 內嵌 SVG 3：鉛蓄電池單槽與兩極白色 PbSO4 沉澱示意圖 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 202" role="img" aria-label="鉛蓄電池放電示意圖：單槽內裝硫酸水溶液並以隔板分隔，左側負極為鉛板，右側正極為二氧化鉛板，電子經上方2伏特伏特計由左向右流，放電時兩極皆與硫酸根結合生成白色硫酸鉛沉澱附著在極板表面">
+          <svg viewBox="0 0 330 202" role="img" aria-label="鉛蓄電池放電示意圖：單槽內裝硫酸水溶液並以隔板分隔，左側負極為鉛板，右側正極為二氧化鉛板，電子經上方2伏特伏特計由左向右流，兩側皆以青色箭頭代表鉛離子與綠色硫酸根箭頭交會於白色硫酸鉛沉澱處，正極二氧化鉛側另有一支箭頭指向水">
             <defs>
               <marker id="arr-pb-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
@@ -771,8 +789,11 @@
               <marker id="arr-pb-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
               </marker>
-              <marker id="arr-pb-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              <marker id="arr-pb-grn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+              <marker id="arr-pb-wht" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-main)" />
               </marker>
               <pattern id="pbso4-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="6" stroke="#f8fafc" stroke-width="1.6" opacity="0.85" />
@@ -780,8 +801,8 @@
             </defs>
 
             <!-- 頂部外電路與 2V 伏特計 -->
-            <polyline points="82,70 82,28 152,28" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
-            <polyline points="178,28 248,28 248,70" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <polyline points="80,68 80,28 152,28" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
+            <polyline points="178,28 250,28 250,68" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.8" />
             <circle cx="165" cy="28" r="13" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.6" />
             <text x="165" y="32" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:12px;">V</text>
             <text x="165" y="12" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">2V（單槽）</text>
@@ -790,48 +811,50 @@
             <line x1="184" y1="19" x2="232" y2="19" stroke="var(--chalk-yellow)" stroke-width="1.6" marker-end="url(#arr-pb-yel)" />
             <text x="208" y="15" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.5px;">2e⁻</text>
 
-            <text x="58" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:11px;">(－)</text>
-            <text x="272" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:11px;">(＋)</text>
+            <text x="56" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:11px;">(－)</text>
+            <text x="274" y="32" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:11px;">(＋)</text>
 
             <!-- 單槽電解槽＋H2SO4 水溶液 -->
-            <path d="M 46 62 L 46 168 Q 46 174 52 174 L 278 174 Q 284 174 284 168 L 284 62" fill="none" stroke="var(--text-sub)" stroke-width="1.8" />
-            <rect x="48" y="84" width="234" height="88" rx="2" fill="rgba(253,224,71,0.08)" />
+            <path d="M 34 62 L 34 168 Q 34 174 40 174 L 290 174 Q 296 174 296 168 L 296 62" fill="none" stroke="var(--text-sub)" stroke-width="1.8" />
+            <rect x="36" y="84" width="258" height="88" rx="2" fill="rgba(253,224,71,0.08)" />
             <!-- 中央多孔隔板（虛線） -->
             <line x1="165" y1="68" x2="165" y2="170" stroke="var(--text-sub)" stroke-width="1.4" stroke-dasharray="5,4" />
             <text x="165" y="189" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.6px;">H₂SO₄(aq) 電解液（隔板防兩極短路）</text>
 
             <!-- 左極板：Pb 與底部網格白色 PbSO4 沉澱 -->
-            <rect x="74" y="70" width="16" height="86" fill="rgba(148,163,184,0.75)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
-            <rect x="71" y="116" width="22" height="42" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
-            <text x="64" y="81" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11px;">Pb</text>
+            <rect x="72" y="68" width="16" height="88" fill="rgba(148,163,184,0.75)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <rect x="69" y="118" width="22" height="40" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
+            <text x="64" y="80" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.8px;">Pb</text>
 
-            <!-- 左側 Pb2+ 與 SO4 2- 箭頭 -->
-            <path d="M 91 102 Q 108 104 114 114" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.4" marker-end="url(#arr-pb-cyn)" />
-            <text x="122" y="114" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Pb²⁺</text>
-            <path d="M 122 146 Q 106 144 96 138" fill="none" stroke="var(--chalk-green)" stroke-width="1.4" marker-end="url(#arr-pb-cyn)" />
-            <text x="125" y="151" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
+            <!-- 左側：Pb2+ 青色箭頭與 SO4 2- 綠色箭頭於沉澱處相遇 -->
+            <path d="M 89 102 Q 106 116 94 135" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.45" marker-end="url(#arr-pb-cyn)" />
+            <text x="107" y="120" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Pb²⁺</text>
+            <path d="M 123 148 Q 107 145 94 137" fill="none" stroke="var(--chalk-green)" stroke-width="1.45" marker-end="url(#arr-pb-grn)" />
+            <text x="127" y="152" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
 
             <!-- 右極板：PbO2 與底部網格白色 PbSO4 沉澱 -->
-            <rect x="240" y="70" width="16" height="86" fill="rgba(194,65,12,0.75)" stroke="var(--chalk-orange)" stroke-width="1.3" />
-            <rect x="237" y="116" width="22" height="42" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
-            <text x="263" y="81" class="svg-chem" style="fill:var(--chalk-orange); font-size:11px;">PbO₂</text>
+            <rect x="242" y="68" width="16" height="88" fill="rgba(194,65,12,0.75)" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <rect x="239" y="118" width="22" height="40" rx="2" fill="url(#pbso4-hatch)" stroke="#f8fafc" stroke-width="1.3" />
+            <text x="262" y="80" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">PbO₂</text>
 
-            <!-- 右側 H2O、Pb2+ 與 SO4 2- 箭頭 -->
-            <path d="M 239 98 Q 222 100 212 108" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.3" marker-end="url(#arr-pb-cyn)" />
-            <text x="184" y="111" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.2px;">H₂O</text>
+            <!-- 右側：多一支箭頭指向 H2O -->
+            <path d="M 241 90 Q 222 89 202 95" fill="none" stroke="var(--text-main)" stroke-width="1.35" marker-end="url(#arr-pb-wht)" />
+            <text x="185" y="98" text-anchor="middle" class="svg-chem" style="fill:var(--text-main); font-size:9.2px;">H₂O</text>
 
-            <path d="M 208 146 Q 224 144 234 138" fill="none" stroke="var(--chalk-green)" stroke-width="1.4" marker-end="url(#arr-pb-org)" />
-            <text x="174" y="151" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
-            <text x="218" y="128" class="svg-chem" style="fill:var(--chalk-orange); font-size:9.2px;">Pb²⁺</text>
+            <!-- 右側：Pb2+ 青色箭頭與 SO4 2- 綠色箭頭於沉澱處相遇（與左側對稱） -->
+            <path d="M 241 102 Q 224 116 236 135" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.45" marker-end="url(#arr-pb-cyn)" />
+            <text x="223" y="120" text-anchor="end" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">Pb²⁺</text>
+            <path d="M 207 148 Q 223 145 236 137" fill="none" stroke="var(--chalk-green)" stroke-width="1.45" marker-end="url(#arr-pb-grn)" />
+            <text x="203" y="152" text-anchor="end" class="svg-chem" style="fill:var(--chalk-green); font-size:9.3px;">SO₄²⁻</text>
 
             <!-- 白色沉澱標籤 -->
-            <text x="82" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
-            <text x="248" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
+            <text x="80" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
+            <text x="250" y="169" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.2px; font-weight:800;">PbSO₄(s)↓</text>
           </svg>
           <div class="diagram-caption">圖 3：鉛蓄電池單槽放電，兩極均裹上白色 PbSO₄(s) 沉澱</div>
         </div>
 
-        <!-- 兩極分步拆解（對應黑板中下） -->
+        <!-- 兩極分步拆解 -->
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.71rem;">
             <div style="border-right:1px dashed var(--card-border); padding-right:5px;">
@@ -850,8 +873,10 @@
           </div>
         </div>
 
-        <div class="note-pill">
-          ⚠️ 展哥重點：鉛蓄電池兩極「都會產生 PbSO₄(s)」，所以放電時兩極同時增重！
+        <div class="note-pill note-pill-list">
+          <div>⚠️ <b>展哥重點</b>：</div>
+          <div>① 鉛蓄電池兩極「都會產生 PbSO₄(s)」，所以放電時<b>兩極同時增重</b>！</div>
+          <div>② 雖然 <b>PbO₂</b> 常被視為離子化合物，但它固態卻會導電，是因為具有<b>共價性</b>與<b>氧空缺（非計量晶格缺陷，PbO<sub>2−x</sub>）</b>，在導帶產生大量可自由移動的電子（近似金屬導電性）！</div>
         </div>
       </div>
 
@@ -862,7 +887,7 @@
           <span style="font-size:0.72rem; opacity:0.85;">+96g vs +64g × 密度↓</span>
         </div>
 
-        <!-- 半反應垂直相加（還原黑板最右欄） -->
+        <!-- 半反應垂直相加 -->
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
           <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:3px;">放電時半反應相加（為何選用 H₂SO₄？）</div>
           <div class="eq-scroll">
