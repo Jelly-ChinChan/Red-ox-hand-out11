@@ -312,6 +312,39 @@
       margin-top: 2px;
     }
 
+    /* 欄位三：鉛蓄電池兩極分步拆解統一縮小排版 */
+    .pb-split-box {
+      padding: 7px 6px;
+      font-size: clamp(0.58rem, 2.35vw, 0.64rem);
+      line-height: 1.62;
+      letter-spacing: -0.35px;
+    }
+
+    .pb-split-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 6px;
+      align-items: start;
+    }
+
+    .pb-split-col {
+      white-space: nowrap;
+    }
+
+    .pb-split-col-left {
+      border-right: 1px dashed var(--card-border);
+      padding-right: 6px;
+    }
+
+    .pb-split-note {
+      text-align: center;
+      color: var(--chalk-pink);
+      font-weight: 800;
+      margin-top: 5px;
+      border-top: 1px dotted var(--card-border);
+      padding-top: 4px;
+    }
+
     .cell-notation {
       background: rgba(103, 232, 249, 0.08);
       border: 1px solid var(--chalk-cyan);
@@ -854,21 +887,23 @@
           <div class="diagram-caption">圖 3：鉛蓄電池單槽放電，兩極均裹上白色 PbSO₄(s) 沉澱</div>
         </div>
 
-        <!-- 兩極分步拆解 -->
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.71rem;">
-            <div style="border-right:1px dashed var(--card-border); padding-right:5px;">
-              <div style="color:var(--chalk-cyan); font-weight:900;">負極（氧化）</div>
-              <div><code>Pb → Pb²⁺＋2e⁻</code></div>
-              <div><code>Pb²⁺＋SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
-            </div>
-            <div>
-              <div style="color:var(--chalk-orange); font-weight:900;">正極（還原）</div>
-              <div><code>Pb⁴⁺(來自PbO₂)＋2e⁻ → Pb²⁺</code></div>
-              <div><code>Pb²⁺＋SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
+        <!-- 兩極分步拆解（全區統一縮小字級、方程式皆不換行） -->
+        <div class="reaction-box pb-split-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div class="eq-scroll">
+            <div class="pb-split-grid">
+              <div class="pb-split-col pb-split-col-left">
+                <div style="color:var(--chalk-cyan); font-weight:900;">負極（氧化）</div>
+                <div><code>Pb → Pb²⁺+2e⁻</code></div>
+                <div><code>Pb²⁺+SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
+              </div>
+              <div class="pb-split-col">
+                <div style="color:var(--chalk-orange); font-weight:900;">正極（還原）</div>
+                <div><code>Pb⁴⁺(來自PbO₂)+2e⁻ → Pb²⁺</code></div>
+                <div><code>Pb²⁺+SO₄²⁻ → <span class="cloze" style="color:var(--chalk-yellow);">PbSO₄(s)</span></code></div>
+              </div>
             </div>
           </div>
-          <div style="text-align:center; font-size:0.7rem; color:var(--chalk-pink); font-weight:800; margin-top:4px; border-top:1px dotted var(--card-border); padding-top:3px;">
+          <div class="pb-split-note">
             兩極皆產生「白色沉澱 PbSO₄(s)」附著於極板表面！
           </div>
         </div>
